@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="林珈誼 Joyce Lin｜前端工程師履歷">
+<title>林珈誼 前端履歷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one left-aligned reading column; a rounded-type hero with an organic blob, a numbers row, then a soft vertical timeline. Every text has a zh and an en version, switched by data-lang on the root. */
+:root {
+  --bg: #f7f5fb;
+  --surface: #ffffff;
+  --ink: #302c45;
+  --muted: #6f6a87;
+  --line: #e6e1f1;
+  --lilac: #7c6ad6;
+  --lilac-soft: #ece8fb;
+  --peach: #f5bfac;
+  --peach-soft: #fdece5;
+  --mint-soft: #e2f3ea;
+  --mint-ink: #2f7a59;
+  --gh: #181717;
+  --glow-lilac: none; --glow-pink: none; --glow-mint: none; --blob-glow: none;
+  --round: "Huninn", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  --body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1d1a29; --surface: #272337; --ink: #ece9f6; --muted: #aaa4c3; --line: #36314a;
+    --lilac: #ab9df3; --lilac-soft: #332c52; --peach: #f29ac0; --peach-soft: #4a2a4f;
+    --mint-soft: #1e3a4a; --mint-ink: #7fd6ea; --gh: #f0f6fc;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1d1a29; --surface: #272337; --ink: #ece9f6; --muted: #aaa4c3; --line: #36314a;
+  --lilac: #ab9df3; --lilac-soft: #332c52; --peach: #f29ac0; --peach-soft: #4a2a4f;
+  --mint-soft: #1e3a4a; --mint-ink: #7fd6ea; --gh: #f0f6fc;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.85; }
+
+/* Language switching */
+:root:not([data-lang="en"]) .en { display: none !important; }
+:root[data-lang="en"] .zh { display: none !important; }
+:root[data-lang="en"] body { line-height: 1.7; }
+
+.page {
+  max-width: 880px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 72px;
+  display: grid; gap: 80px;
+}
+h1, h2, h3 { font-family: var(--round); font-weight: 400; margin: 0; text-wrap: balance; }
+h2 { font-size: 30px; line-height: 1.3; }
+p { margin: 0; }
+a { color: var(--lilac); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; border-radius: 8px; }
+
+/* Top bar */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: -40px; }
+.top .mark { font-family: var(--round); color: var(--muted); font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.top .mark::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--peach); }
+.lang { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.lang button { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--muted); padding: 4px 14px; border-radius: 999px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--lilac); color: var(--surface); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 40px; align-items: center; }
+@media (max-width: 680px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; } .hero .portrait { order: -1; width: 210px; } }
+.hello { font-family: var(--round); font-size: 20px; color: var(--muted); }
+.hero h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.15; margin: 6px 0 14px; }
+.hero .what { font-family: var(--round); font-size: 22px; color: var(--lilac); margin-bottom: 18px; }
+.hero .about { max-width: 34em; }
+.contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.contact .gh { text-decoration: none; }
+.contact span, .contact .gh { font-size: 14px; padding: 6px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
+.portrait { width: 270px; aspect-ratio: 1; max-width: 100%; position: relative; justify-self: center; }
+.portrait svg { width: 100%; height: 100%; display: block; overflow: visible; position: relative; z-index: -1; }
+.portrait .photo { position: absolute; inset: 13%; width: 74%; height: 74%; box-shadow: 0 10px 30px -12px rgba(60, 40, 110, .35); border-radius: 50%; object-fit: cover; border: 4px solid var(--surface); }
+.sticker { position: absolute; font-family: var(--round); font-size: 14px; padding: 4px 14px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 16px -10px rgba(60, 40, 110, .45); }
+.sticker.one { top: 6%; left: -8%; background: var(--lilac); color: var(--surface); rotate: -7deg; }
+.sticker.two { bottom: 8%; right: -6%; background: var(--mint-soft); color: var(--mint-ink); rotate: 6deg; }
+@media (max-width: 680px) { .sticker.one { left: -14%; } .sticker.two { right: -14%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .blob { animation: breathe 9s ease-in-out infinite; transform-origin: 50% 50%; }
+  .blob.back { animation: breathe2 13s ease-in-out infinite; }
+  @keyframes breathe2 { 0%, 100% { transform: rotate(0deg) scale(1.08); } 50% { transform: rotate(-14deg) scale(1.12); } }
+  .sticker { animation: bob 5s ease-in-out infinite; }
+  .sticker.two { animation-delay: -2.5s; }
+  @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+  @keyframes breathe { 0%, 100% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(8deg) scale(1.03); } }
+}
+
+/* Numbers */
+.numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: -32px; }
+@media (max-width: 760px) { .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.num-card { padding: 18px 20px; border-radius: 22px; background: var(--surface); display: grid; gap: 4px; align-content: start; }
+.num-card b { font-family: var(--round); font-weight: 400; font-size: 34px; line-height: 1.15; color: var(--lilac); font-variant-numeric: tabular-nums; }
+.num-card:nth-child(2) b { color: var(--ink); }
+.num-card:nth-child(3) b { color: var(--mint-ink); }
+.num-card:nth-child(4) b { color: var(--ink); }
+.num-card:nth-child(2) { background: var(--peach-soft); }
+.num-card:nth-child(3) { background: var(--mint-soft); }
+.num-card:nth-child(1) { background: var(--lilac-soft); }
+.num-card small { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+/* Section */
+.section { display: grid; gap: 28px; }
+.section > p.lead { color: var(--muted); max-width: 36em; margin-top: -14px; }
+
+/* Timeline */
+.timeline { display: grid; position: relative; }
+.entry { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; position: relative; padding-bottom: 44px; }
+.entry:last-child { padding-bottom: 0; }
+.entry::before { content: ""; position: absolute; left: 165px; top: 14px; bottom: -2px; border-left: 2px dashed var(--line); }
+.entry:last-child::before { display: none; }
+.entry::after { content: ""; position: absolute; left: 159px; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 3px solid var(--lilac); }
+.entry.shop::after { border-color: var(--peach); }
+.when { font-family: var(--round); font-size: 15px; color: var(--muted); text-align: right; padding-top: 2px; font-variant-numeric: tabular-nums; }
+.what-box { padding-left: 20px; display: grid; gap: 10px; min-width: 0; }
+.what-box h3 { font-size: 22px; line-height: 1.4; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-size: 13px; padding: 2px 12px; border-radius: 999px; background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+.pill.me { background: var(--lilac-soft); color: var(--lilac); border-color: transparent; font-weight: 700; }
+.pill.me.shop { background: var(--peach-soft); color: var(--ink); }
+.what-box p { color: var(--muted); }
+.what-box ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.what-box li::marker { color: var(--peach); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.split b { font-weight: 700; font-size: 15px; display: block; margin-bottom: 2px; }
+@media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) {
+  .entry { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-left: 28px; }
+  .entry::before { left: 6px; }
+  .entry::after { left: 0; }
+  .when { text-align: left; }
+  .what-box { padding-left: 0; }
+}
+
+.what-box { display: block; }
+.what-box summary { list-style: none; cursor: pointer; display: grid; gap: 10px; position: relative; padding-right: 40px; border-radius: 12px; }
+.what-box summary::-webkit-details-marker { display: none; }
+.what-box summary::after { content: ""; position: absolute; right: 10px; top: 12px; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s ease; }
+.what-box[open] summary::after { transform: rotate(-135deg); top: 17px; }
+.what-box summary:hover h3 { color: var(--lilac); }
+.what-box summary:focus-visible { outline: 2px solid var(--lilac); outline-offset: 4px; }
+.what-box .detail { display: grid; gap: 10px; margin-top: 14px; }
+@media (prefers-reduced-motion: no-preference) { .what-box[open] .detail { animation: unfold .25s ease-out; } @keyframes unfold { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } } }
+.hint { font-size: 14px; color: var(--muted); margin-top: -14px; }
+
+/* AI flow */
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; position: relative; }
+.flow::before { content: ""; position: absolute; left: 30px; right: calc((100% - 36px) / 3 - 30px); top: 30px; border-top: 2px dashed var(--line); z-index: 0; }
+@media (max-width: 820px) { .flow { grid-template-columns: minmax(0, 1fr); } .flow::before { display: none; } }
+.step { position: relative; display: grid; gap: 8px; justify-items: start; }
+.step .num { position: relative; z-index: 1; width: 60px; height: 60px; border-radius: 50% 46% 52% 48%; display: grid; place-items: center; font-family: var(--round); font-size: 24px; background: var(--lilac-soft); color: var(--lilac); }
+.step:nth-child(2) .num { background: var(--peach-soft); color: var(--ink); }
+.step:nth-child(3) .num { background: var(--mint-soft); color: var(--mint-ink); }
+.step h3 { font-size: 19px; }
+.step p { font-size: 14.5px; color: var(--muted); line-height: 1.7; }
+.ai-more { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 680px) { .ai-more { grid-template-columns: minmax(0, 1fr); } }
+.ai-more div { background: var(--surface); border-radius: 22px; padding: 20px 22px; }
+.ai-more h3 { font-size: 18px; margin-bottom: 4px; }
+.ai-more p { font-size: 14.5px; color: var(--muted); line-height: 1.7; }
+
+/* Skills */
+.skills { display: grid; gap: 18px; }
+.skill-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: baseline; }
+.skill-row h3 { font-size: 16px; color: var(--muted); text-align: right; }
+@media (max-width: 620px) { .skill-row { grid-template-columns: minmax(0, 1fr); gap: 6px; } .skill-row h3 { text-align: left; } }
+.skill-row .pills .pill { color: var(--ink); font-size: 14px; }
+
+/* Education */
+.edu { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 680px) { .edu { grid-template-columns: minmax(0, 1fr); } }
+.edu div { background: var(--surface); border-radius: 22px; padding: 22px 24px; display: grid; gap: 8px; align-content: start; }
+.edu h3 { font-size: 19px; }
+.edu p { font-size: 14.5px; color: var(--muted); line-height: 1.75; }
+footer { font-family: var(--round); color: var(--muted); font-size: 14px; }
+
+/* Contact */
+.reach { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 680px) { .reach { grid-template-columns: minmax(0, 1fr); } }
+.reach-card { background: var(--surface); border-radius: 22px; padding: 22px 24px; display: grid; gap: 6px; align-content: start; min-width: 0; text-decoration: none; color: var(--ink); }
+.reach-card:nth-child(1) { background: var(--lilac-soft); }
+.reach-card:nth-child(2) { background: var(--peach-soft); }
+.reach-card .label { font-size: 14px; color: var(--muted); }
+.reach-card .value { font-family: var(--round); font-size: 22px; overflow-wrap: anywhere; user-select: all; }
+.reach-card .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.copy { font: inherit; font-size: 14px; border: 0; border-radius: 999px; padding: 6px 16px; background: var(--lilac); color: var(--surface); cursor: pointer; }
+a.reach-card:hover .value { color: var(--lilac); }
+.fine { font-size: 13px; color: var(--muted); }
+
+/* Layering: the hero text and numbers sit above the portrait blobs */
+.hero > div:first-child, .numbers { position: relative; z-index: 1; }
+.portrait { isolation: isolate; }
+
+/* Custom cursor (desktop only, enabled by script) */
+.cur-on, .cur-on * { cursor: none !important; }
+.cur-dot, .cur-ring, .burst { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 60; }
+.cur-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--lilac); transition: opacity .15s; }
+.cur-ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; border: 2px solid var(--lilac); display: grid; place-items: center;
+  transition: width .2s ease, height .2s ease, margin .2s ease, background-color .2s ease, opacity .2s; }
+.cur-ring span { font-family: var(--round); font-size: 12px; color: var(--lilac); opacity: 0; transition: opacity .15s; white-space: nowrap; }
+.cur-ring.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: color-mix(in srgb, var(--lilac-soft) 85%, transparent); }
+.cur-ring.big span { opacity: 1; }
+.cur-ring.big + .cur-dot, .cur-hide { opacity: 0; }
+.burst { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; }
+.ico { width: 1.1em; height: 1.1em; flex: none; }
+.contact span, .contact .gh { display: inline-flex; align-items: center; gap: 7px; }
+.reach-card .label { display: inline-flex; align-items: center; gap: 8px; }
+.reach-card .label .ico { width: 20px; height: 20px; color: var(--lilac); }
+.ico.gh-ico, .reach-card .label .ico.gh-ico { color: var(--gh); }
+.tools { display: flex; align-items: center; gap: 10px; }
+.theme-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--lilac); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.theme-btn svg { width: 18px; height: 18px; }
+.theme-btn .moon { display: none; }
+:root.is-dark .theme-btn .sun { display: none; }
+:root.is-dark .theme-btn .moon { display: block; }
+@media (prefers-reduced-motion: no-preference) { body, .num-card, .reach-card, .pill, .theme-btn { transition: background-color .3s ease, color .3s ease; } }
+/* Glow accents (tokens are none in light theme) */
+.num-card:nth-child(1), .reach-card:nth-child(1), .step:nth-child(1) .num { box-shadow: var(--glow-lilac); }
+.num-card:nth-child(2), .reach-card:nth-child(2), .step:nth-child(2) .num { box-shadow: var(--glow-pink); }
+.num-card:nth-child(3), .step:nth-child(3) .num { box-shadow: var(--glow-mint); }
+.num-card:nth-child(1), .num-card:nth-child(2), .num-card:nth-child(3), .reach-card { border: 1px solid transparent; }
+.portrait svg { filter: var(--blob-glow); }
+</style>
+
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <span class="mark"><span class="zh">林珈誼 的履歷</span><span class="en">Joyce Lin · Résumé</span></span>
+    <div class="tools">
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="切換亮暗模式 Toggle light or dark">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></svg>
+      </button>
+      <div class="lang" role="group" aria-label="語言 Language">
+      <button type="button" id="btn-zh" data-set-lang="zh" aria-pressed="true">中</button>
+      <button type="button" id="btn-en" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div>
+      <p class="hello"><span class="zh">嗨，我是</span><span class="en">Hi, I'm</span></p>
+      <h1><span class="zh">林珈誼</span><span class="en">Joyce Lin</span></h1>
+      <p class="what"><span class="zh">把複雜需求做成好用、好維護系統的前端工程師</span><span class="en">A front-end engineer who turns complex requirements into systems that are easy to use and maintain</span></p>
+      <p class="about">
+        <span class="zh">主力是 Vue／Nuxt。做過精品電商、C2C 電商的前後台，也主責一整套跨國會員平台的前端，從零做到穩定營運；規劃權限架構、把報表統一成共用機制，也和 PM、後端一起討論需求、提出畫面建議。2026 年起轉入 React／Next.js 專案，以 AI 協作開發，由我負責需求判讀、方案取捨和驗證。我喜歡把東西寫得好改、好共用，也習慣讓 AI 照著流程寫規格、做審查、跑驗證。</span>
+        <span class="en">My main stack is Vue and Nuxt. I've built storefronts and back offices for a luxury resale shop and a C2C marketplace, and I lead the front end of a multi-country membership platform, from day one to stable operation. I designed the permission model, unified every report into one shared framework, and I shape features with the PM and back end, proposing concrete UI changes. Since 2026 I've also worked on React and Next.js projects with AI, where I own requirement analysis, trade-offs and verification. I like code that is easy to change and reuse, and I work with AI through a clear process: spec first, independent review, step-by-step verification.</span>
+      </p>
+      <div class="contact" aria-label="聯絡方式 Contact">
+        <span><svg class="ico gmail" viewBox="0 1 52 42" aria-hidden="true"><path fill="#4285f4" d="M3.6 42h8.4V21.6L0 12.6v25.8C0 40.4 1.6 42 3.6 42"/><path fill="#34a853" d="M40 42h8.4c2 0 3.6-1.6 3.6-3.6V12.6l-12 9"/><path fill="#fbbc04" d="M40 6v15.6l12-9V7.8c0-4.4-5.1-7-8.6-4.3"/><path fill="#ea4335" d="M12 21.6V6l14 10.5L40 6v15.6L26 32.1"/><path fill="#c5221f" d="M0 7.8v4.8l12 9V6L8.6 3.5C5.1.8 0 3.4 0 7.8"/></svg>lcijoyce622@gmail.com</span>
+        <a class="gh" href="https://github.com/lcijoyce622" target="_blank" rel="noopener"><svg class="ico gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>lcijoyce622</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <svg viewBox="0 0 200 200" aria-hidden="true" style="overflow:visible"><path class="blob back" fill="var(--lilac-soft)" d="M38.9,-58.6C50.4,-51.5,59.6,-40.2,66.1,-26.9C72.6,-13.6,76.4,1.7,72.3,14.6C68.2,27.5,56.2,38,43.4,47.9C30.6,57.8,17.1,67.1,1.3,65.5C-14.5,63.9,-29.9,51.4,-43.4,39.6C-56.9,27.8,-68.5,16.7,-71.4,3.4C-74.3,-9.9,-68.5,-25.4,-58.2,-35.8C-47.9,-46.2,-33.1,-51.5,-19.8,-57.6C-6.5,-63.7,5.3,-70.6,17.6,-70.4C29.9,-70.2,27.4,-65.7,38.9,-58.6Z" transform="translate(100 100)"/><path class="blob" fill="var(--peach-soft)" d="M44.6,-62.1C56.4,-52.6,63.6,-37.6,68.4,-21.8C73.2,-6,75.6,10.6,70.6,24.6C65.6,38.6,53.2,50,39.1,58.6C25,67.2,9.2,73,-7.4,74.6C-24,76.2,-41.4,73.6,-52.9,63.5C-64.4,53.4,-70,35.8,-72.4,18.4C-74.8,1,-74,-16.2,-66.4,-29.6C-58.8,-43,-44.4,-52.6,-29.8,-61.4C-15.2,-70.2,-0.4,-78.2,14.1,-77.1C28.6,-76,32.8,-71.6,44.6,-62.1Z" transform="translate(100 100)"/><circle cx="160" cy="44" r="12" fill="var(--lilac-soft)"/><circle cx="36" cy="160" r="7" fill="var(--mint-soft)"/></svg>
+      <img class="photo" src="avatar.jpg" alt="林珈誼 Joyce Lin" width="480" height="480">
+      <span class="sticker one">Vue × React</span>
+      <span class="sticker two"><span class="zh">AI 協作開發</span><span class="en">AI-assisted dev</span></span>
+    </div>
+  </header>
+
+  <div class="numbers">
+    <div class="num-card"><b data-count="48000" data-suffix="+">48,000+</b><small><span class="zh">會員使用我負責前端的平台</span><span class="en">members on the platform whose front end I own</span></small></div>
+    <div class="num-card"><b data-count="10" data-suffix="+">10+</b><small><span class="zh">前台支援的語系</span><span class="en">languages supported on the storefront</span></small></div>
+    <div class="num-card"><b data-count="5" data-suffix="">5</b><small><span class="zh">年前端開發經驗</span><span class="en">years of front-end development</span></small></div>
+    <div class="num-card"><b data-count="10" data-suffix="+">10+</b><small><span class="zh">套經手的前台、後台與共用套件</span><span class="en">storefronts, back offices and shared libraries I've worked on</span></small></div>
+  </div>
+
+  <section class="section" id="work">
+    <h2><span class="zh">我做過的事</span><span class="en">What I've built</span></h2>
+    <div class="timeline">
+      <article class="entry">
+        <div class="when"><span class="zh">2023.10 – 現在</span><span class="en">Oct 2023 – Present</span></div>
+        <details class="what-box" open>
+          <summary>
+            <h3><span class="zh">跨國會員平台</span><span class="en">Multi-country membership platform</span></h3>
+            <div class="pills"><span class="pill me"><span class="zh">前端工程師</span><span class="en">Front-end engineer</span></span><span class="pill">Nuxt 3</span><span class="pill">Vue 3</span><span class="pill">Pinia</span><span class="pill">Ant Design Vue</span><span class="pill">WebSocket</span><span class="pill">RWD</span></div>
+          </summary>
+          <div class="detail">
+            <p>
+              <span class="zh">前端由我主責，從架構規劃到畫面實作幾乎一手包辦；和 PM、後端一起從零打造，支援約 48,000 名會員，穩定營運至今。</span>
+              <span class="en">I lead the front end and built nearly all of it, from architecture to UI. Together with the product manager and back-end engineers we built it from scratch; it now serves about 48,000 members and runs stably.</span>
+            </p>
+            <ul>
+              <li><span class="zh"><b>架構規劃</b>：專案初期定好選單與頁面權限、依檔案結構自動產生路由、多頁籤工作區；後續擴充成「選單 → 頁面 → 按鈕」三層權限；後期把所有報表收斂成同一套共用機制（欄位自選、只匯出選取欄位、可拖曳的多層明細視窗）</span><span class="en"><b>Architecture</b>: menu and page permissions, file-based routes and a multi-tab workspace from day one; later extended to three levels (menu, page, button), and unified every report into one framework (pick columns, export only those, draggable drill-down windows)</span></li>
+              <li><span class="zh"><b>需求討論</b>：和 PM、後端一起討論規劃與修改功能需求，提出具體的畫面建議和做法決策</span><span class="en"><b>Product input</b>: shaped and revised features with the PM and back end, proposing concrete UI changes and technical decisions</span></li>
+              <li><span class="zh"><b>前台</b>：會員中心、數位錢包、帳務紀錄、行銷活動、會員等級、推薦夥伴計畫、部落格；Google／LINE／Telegram／X 登入與 Telegram Bot；十餘種語系自動產生與缺漏檢查；RWD，支援加到主畫面並做安裝引導</span><span class="en"><b>Storefront</b>: member center, digital wallet, transaction history, campaigns, membership tiers, referral program and blog; Google, LINE, Telegram and X sign-in with a Telegram bot; 10+ languages generated at build time with a missing-key check; responsive, with add-to-home-screen and an install guide</span></li>
+              <li><span class="zh"><b>效能</b>：語系依語言拆包、UI 套件按需引入、移除 5.7MB 大字體、圖片延遲載入、骨架屏，並修掉前台多處記憶體洩漏</span><span class="en"><b>Performance</b>: per-language locale chunks, on-demand UI imports, dropped a 5.7 MB font, lazy-loaded images, skeleton screens, and fixed several storefront memory leaks</span></li>
+              <li><span class="zh"><b>安全</b>：裝置指紋加 IP 驗證、Server 端加密、阻擋惡意路徑、reCAPTCHA</span><span class="en"><b>Security</b>: device fingerprint plus IP checks, server-side encryption, malicious-path blocking and reCAPTCHA</span></li>
+              <li><span class="zh"><b>營運後台</b>：會員、金流、活動、內容、風控、系統設定等模組與合作夥伴後台；ECharts 儀表板；可切換 UTC 時區並處理跨日邊界；WebSocket 即時審核通知（提示音、依權限顯示、斷線重連）；富文本送出前以 DOMPurify 過濾防 XSS</span><span class="en"><b>Back office</b>: members, payments, campaigns, content, risk control and settings, plus a partner back office; ECharts dashboards; switchable UTC time zones with day-boundary handling; real-time WebSocket review alerts with sound, permission-based visibility and auto-reconnect; rich text sanitized with DOMPurify before saving</span></li>
+              <li><span class="zh"><b>其他</b>：自建 design-system 與後台共用元件庫、統一 API 請求層、新版本自動偵測、iOS Safari 與 App 內建瀏覽器相容性</span><span class="en"><b>Also</b>: an in-house design system and back-office component set, a unified API layer, new-release detection, and fixes for iOS Safari and in-app browsers</span></li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <article class="entry">
+        <div class="when"><span class="zh">2026.05 – 現在</span><span class="en">May 2026 – Present</span></div>
+        <details class="what-box">
+          <summary>
+            <h3><span class="zh">海外市場會員平台前台、營運後台與共用元件套件</span><span class="en">Overseas membership platform: storefront, back office and shared components</span></h3>
+            <div class="pills"><span class="pill me"><span class="zh">前端工程師（AI 協作）</span><span class="en">Front-end engineer, with AI</span></span><span class="pill">Next.js</span><span class="pill">React</span><span class="pill">TypeScript</span><span class="pill">MUI</span></div>
+          </summary>
+          <div class="detail">
+            <p><span class="zh">程式以 AI 協作撰寫；我負責拆解需求、判斷問題在前端還是後端、審核 AI 的做法，並實機驗證、和 QA 來回確認。</span><span class="en">Code is written with AI. I break down requirements, decide whether an issue is front end or back end, review the AI's approach, and verify on real devices with QA.</span></p>
+            <ul>
+              <li><span class="zh">同一份程式支援兩種營運模式和多個品牌換皮，分手機版與 PC 版；後台共用一層，各營運版本再各自擴充</span><span class="en">One codebase serves two business models and several brand skins on mobile and desktop; the back office has a shared layer extended per edition</span></li>
+              <li><span class="zh">開發行銷活動、優惠碼、頁尾區塊管理（前後台）；推薦碼的前台註冊流程與後台列表優化</span><span class="en">Built campaigns, promo codes and footer content management on both ends; improved the referral-code sign-up flow and admin list</span></li>
+              <li><span class="zh">規劃並分階段導入全站統一錯誤提示：API 失敗由全域處理，各頁只管流程</span><span class="en">Planned and rolled out site-wide error handling in stages: API failures are handled globally, pages only handle their own flow</span></li>
+              <li><span class="zh">追查跨國時區日期錯誤：根因是部分計算跟著裝置時區、各站時區設定不一致、日期套件遇夏令時間差一小時；改為全站只走一支站台時間工具，並用 ESLint 擋下易錯寫法</span><span class="en">Traced cross-time-zone date bugs: some calculations followed the device time zone, sites had inconsistent settings, and the date library was off by an hour under daylight saving. Fixed by routing all dates through one site-time helper and blocking risky patterns with ESLint</span></li>
+              <li><span class="zh">提交團隊共用元件套件的修正（多語系編輯彈窗必填檢查、表格與日期語系、表格手機版篩選）</span><span class="en">Submitted fixes to the team's shared component library: required-field checks in the multilingual editor, table and date locales, mobile table filters</span></li>
+              <li><span class="zh">移植除錯工具與頁面驗證代理，並把瀏覽器逐項驗收納入每張單的開發計畫</span><span class="en">Ported a debugging tool and a page-verification agent, and made item-by-item browser checks part of every ticket's plan</span></li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <article class="entry shop">
+        <div class="when"><span class="zh">2021.12 – 2023.05</span><span class="en">Dec 2021 – May 2023</span></div>
+        <details class="what-box">
+          <summary>
+            <h3><span class="zh">泰爾科技</span><span class="en">TYR Technology</span></h3>
+            <div class="pills"><span class="pill me shop"><span class="zh">前端工程師</span><span class="en">Front-end engineer</span></span><span class="pill">Nuxt 2</span><span class="pill">Vue 2</span><span class="pill">Vuex</span><span class="pill">Ant Design Vue</span></div>
+          </summary>
+          <div class="detail">
+            <p><span class="zh">臺中。負責兩個電商平台的前台與營運後台。</span><span class="en">Taichung. Built the storefronts and back offices of two e-commerce platforms.</span></p>
+            <div class="split">
+              <div><b><span class="zh">WOAH C2C 電商平台（2022.02 – 2022.09）</span><span class="en">WOAH C2C marketplace (Feb–Sep 2022)</span></b>
+                <ul>
+                  <li><span class="zh">讓個人開設賣場的平台</span><span class="en">A marketplace where anyone can open a shop</span></li>
+                  <li><span class="zh">前台：賣場管理、商品、購物車、錢包與提領、實名與手機驗證</span><span class="en">Storefront: shop management, products, cart, wallet and withdrawals, ID and phone verification</span></li>
+                  <li><span class="zh">後台：錢包、進帳、發票帳務與報表匯出；實名認證審核</span><span class="en">Back office: wallet, income and invoice records with export; ID review</span></li>
+                </ul>
+              </div>
+              <div><b><span class="zh">Relithe 精品電商平台（2021.12 – 2023.05）</span><span class="en">Relithe luxury resale (Dec 2021 – May 2023)</span></b>
+                <ul>
+                  <li><span class="zh">精品的買賣與收購平台</span><span class="en">Buying, selling and trading in luxury goods</span></li>
+                  <li><span class="zh">前台：商品、購物車、訂單、賣出與收購申請、會員中心；LINE 註冊登入綁定；SEO 調整</span><span class="en">Storefront: products, cart, orders, sell and buy-back requests, member center; LINE sign-in and account linking; SEO</span></li>
+                  <li><span class="zh">後台：商品、訂單、會員、行銷工具、倉儲、數據下載等模組；參與專案結構重整</span><span class="en">Back office: products, orders, members, marketing tools, inventory and data export; helped restructure the codebase</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="ai">
+    <h2><span class="zh">我怎麼和 AI 一起寫程式</span><span class="en">How I build with AI</span></h2>
+    <p class="lead"><span class="zh">我把 AI 當成有流程、有檢查的開發夥伴，而不是只叫它寫程式。每張工單都照這三步走：</span><span class="en">I treat AI as a teammate with a process and checks, not just a code generator. Every ticket goes through three steps:</span></p>
+    <div class="flow">
+      <div class="step"><span class="num">1</span><h3><span class="zh">先寫規格</span><span class="en">Spec first</span></h3><p><span class="zh">讓 AI 讀需求和工單，寫出目標、做法、影響範圍和測試項目，我確認後才開始動手。</span><span class="en">AI reads the requirement and drafts the goal, approach, impact and test cases. Coding starts only after I approve it.</span></p></div>
+      <div class="step"><span class="num">2</span><h3><span class="zh">獨立審查</span><span class="en">Independent review</span></h3><p><span class="zh">交給專門的審查代理，在不知道討論過程的情況下重新看一次，抓出漏做和多改的地方。</span><span class="en">A separate review agent checks the plan and the change without seeing our discussion, catching anything missed or overdone.</span></p></div>
+      <div class="step"><span class="num">3</span><h3><span class="zh">逐條驗證</span><span class="en">Verify every item</span></h3><p><span class="zh">用 QA 的角度列測試項目，AI 實際打開瀏覽器一條一條操作並附上佐證，全部打勾才算完成。</span><span class="en">Test cases are written from a QA view. AI runs each one in a real browser with evidence; it's done only when every box is checked.</span></p></div>
+    </div>
+    <div class="ai-more">
+      <div><h3><span class="zh">把團隊規範寫成技能</span><span class="en">Team rules as reusable skills</span></h3><p><span class="zh">開工、送審、上線前檢查、驗收別人的程式、寫日報週報，AI 每次都照同一套標準做。</span><span class="en">Starting a ticket, review, pre-release checks, reviewing others' code, daily and weekly reports: AI follows the same standard every time.</span></p></div>
+      <div><h3><span class="zh">每週幫 AI 檢討一次</span><span class="en">A weekly retro for the AI</span></h3><p><span class="zh">AI 被糾正的地方會記下來，每週整理一次，寫回規則或做成自動攔截，同樣的錯不再犯。</span><span class="en">Every correction is logged and reviewed weekly, then turned into a rule or an automatic guard so the same mistake doesn't happen twice.</span></p></div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <h2><span class="zh">我會的工具</span><span class="en">Tools I use</span></h2>
+    <div class="skills">
+      <div class="skill-row"><h3><span class="zh">語言</span><span class="en">Languages</span></h3><div class="pills"><span class="pill">JavaScript</span><span class="pill">TypeScript</span><span class="pill">HTML5</span><span class="pill">CSS3／SCSS／Less</span><span class="pill">Pug</span></div></div>
+      <div class="skill-row"><h3>Vue</h3><div class="pills"><span class="pill">Vue 2／3</span><span class="pill">Nuxt 2／3</span><span class="pill">Pinia</span><span class="pill">Vuex</span><span class="pill">vue-i18n</span></div></div>
+      <div class="skill-row"><h3>React</h3><div class="pills"><span class="pill">React</span><span class="pill">Next.js</span><span class="pill">Formik＋Yup</span><span class="pill"><span class="zh">AI 協作</span><span class="en">with AI</span></span></div></div>
+      <div class="skill-row"><h3><span class="zh">畫面元件</span><span class="en">UI libraries</span></h3><div class="pills"><span class="pill">MUI</span><span class="pill">Ant Design Vue</span><span class="pill">View UI</span><span class="pill">Bootstrap</span></div></div>
+      <div class="skill-row"><h3><span class="zh">開發工具</span><span class="en">Dev tools</span></h3><div class="pills"><span class="pill">Vite</span><span class="pill">Webpack</span><span class="pill">ESLint</span></div></div>
+      <div class="skill-row"><h3><span class="zh">串接與安全</span><span class="en">Integrations</span></h3><div class="pills"><span class="pill">WebSocket</span><span class="pill"><span class="zh">Google／LINE／Telegram 登入</span><span class="en">Google / LINE / Telegram / X sign-in</span></span><span class="pill">GTM</span><span class="pill">reCAPTCHA</span><span class="pill">DOMPurify</span><span class="pill">ECharts</span></div></div>
+      <div class="skill-row"><h3><span class="zh">其他</span><span class="en">More</span></h3><div class="pills"><span class="pill">Git／GitLab</span><span class="pill">Claude Code</span><span class="pill">Figma</span></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="edu">
+    <h2><span class="zh">學歷與小作品</span><span class="en">Education &amp; side projects</span></h2>
+    <div class="edu">
+      <div>
+        <h3><span class="zh">靜宜大學 資訊工程學系（2019 畢業）</span><span class="en">Providence University, B.S. in Computer Science (2019)</span></h3>
+        <p><span class="zh">畢業專題「LineUp 掃碼排隊 App」用 Android／Java 開發，獲南臺科技大學行動與智慧終端創新應用競賽佳作。</span><span class="en">Capstone "LineUp", a scan-to-queue Android app in Java, earned an Honorable Mention in Southern Taiwan University of Science and Technology's mobile innovation competition.</span></p>
+        <p><span class="zh">另外完成 RWD 前端網頁設計課程（UI/UX、Photoshop、Illustrator）。</span><span class="en">Also completed a responsive web design course (UI/UX, Photoshop, Illustrator).</span></p>
+      </div>
+      <div>
+        <h3>Side Project</h3>
+        <p><span class="zh">個人履歷網站：Vue＋Bootstrap，加上捲動動畫和 EmailJS 聯絡表單。</span><span class="en">Résumé site: Vue and Bootstrap, with scroll animations and an EmailJS contact form.</span></p>
+        <p><span class="zh">個人網站 joyce-web：Vue 3＋Vite，用 GSAP 做動畫。</span><span class="en">joyce-web: a personal site in Vue 3 and Vite, animated with GSAP.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2><span class="zh">想聊聊嗎？</span><span class="en">Want to talk?</span></h2>
+    <p class="lead"><span class="zh">謝謝你看到這裡。工作機會、合作或單純想交流，都歡迎來信。</span><span class="en">Thanks for reading this far. Job opportunities, collaborations or just a chat, my inbox is open.</span></p>
+    <div class="reach">
+      <div class="reach-card">
+        <span class="label"><svg class="ico gmail" viewBox="0 1 52 42" aria-hidden="true"><path fill="#4285f4" d="M3.6 42h8.4V21.6L0 12.6v25.8C0 40.4 1.6 42 3.6 42"/><path fill="#34a853" d="M40 42h8.4c2 0 3.6-1.6 3.6-3.6V12.6l-12 9"/><path fill="#fbbc04" d="M40 6v15.6l12-9V7.8c0-4.4-5.1-7-8.6-4.3"/><path fill="#ea4335" d="M12 21.6V6l14 10.5L40 6v15.6L26 32.1"/><path fill="#c5221f" d="M0 7.8v4.8l12 9V6L8.6 3.5C5.1.8 0 3.4 0 7.8"/></svg>Email</span>
+        <div class="row">
+          <span class="value" id="mail">lcijoyce622@gmail.com</span>
+          <button type="button" class="copy" id="copy-mail"><span class="zh">複製</span><span class="en">Copy</span></button>
+        </div>
+      </div>
+      <a class="reach-card" href="https://github.com/lcijoyce622" target="_blank" rel="noopener">
+        <span class="label"><svg class="ico gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</span>
+        <span class="value">github.com/lcijoyce622</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="fine">© 2026 Joyce Lin</footer>
+</div>
+
+<div class="cur-ring" id="cur-ring" hidden><span id="cur-label"></span></div><div class="cur-dot" id="cur-dot" hidden></div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll('[data-set-lang]');
+  function apply(lang) {
+    root.setAttribute('data-lang', lang);
+    root.lang = lang === 'en' ? 'en' : 'zh-Hant';
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)); });
+    try { localStorage.setItem('resume-lang', lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('resume-lang'); } catch (e) {}
+  if (location.hash === '#en') saved = 'en';
+  apply(saved === 'en' ? 'en' : 'zh');
+  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.setLang); }); });
+})();
+
+(function () {
+  var els = document.querySelectorAll('[data-count]');
+  if (!els.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function run(el) {
+    var to = +el.dataset.count, suf = el.dataset.suffix || '', t0 = null, dur = 1400;
+    function frame(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(to * e).toLocaleString('en-US') + (k === 1 ? suf : '');
+      if (k < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); run(en.target); } });
+  }, { threshold: 0.6 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+
+(function () {
+  var btn = document.getElementById('copy-mail'), mail = document.getElementById('mail');
+  if (!btn || !mail) return;
+  var zh = btn.querySelector('.zh'), en = btn.querySelector('.en');
+  function done() { zh.textContent = '已複製'; en.textContent = 'Copied'; setTimeout(function () { zh.textContent = '複製'; en.textContent = 'Copy'; }, 1800); }
+  function selectIt() { var r = document.createRange(); r.selectNodeContents(mail); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+  btn.addEventListener('click', function () {
+    try { navigator.clipboard.writeText(mail.textContent.trim()).then(done, selectIt); } catch (e) { selectIt(); }
+  });
+})();
+
+(function () {
+  if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var root = document.documentElement, ring = document.getElementById('cur-ring'), dot = document.getElementById('cur-dot'), label = document.getElementById('cur-label');
+  var mx = -100, my = -100, rx = -100, ry = -100, started = false;
+  function en() { return root.getAttribute('data-lang') === 'en'; }
+  function labelFor(el) {
+    if (el.matches('summary')) return el.parentElement.open ? (en() ? 'Close' : '收合') : (en() ? 'Open' : '點開');
+    if (el.id === 'copy-mail') return en() ? 'Copy' : '複製';
+    if (el.matches('a')) return en() ? 'Visit' : '前往';
+    return '';
+  }
+  document.addEventListener('pointermove', function (e) {
+    mx = e.clientX; my = e.clientY;
+    if (!started) { started = true; rx = mx; ry = my; ring.hidden = false; dot.hidden = false; root.classList.add('cur-on'); requestAnimationFrame(loop); }
+    var t = e.target.closest && e.target.closest('a, button, summary');
+    if (t) { label.textContent = labelFor(t); ring.classList.add('big'); } else { ring.classList.remove('big'); }
+  });
+  document.addEventListener('pointerleave', function () { ring.classList.add('cur-hide'); dot.classList.add('cur-hide'); });
+  document.addEventListener('pointerenter', function () { ring.classList.remove('cur-hide'); dot.classList.remove('cur-hide'); });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('summary');
+    if (t) setTimeout(function () { label.textContent = labelFor(t); }, 0);
+  });
+  function loop() {
+    rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+    ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
+    dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+    requestAnimationFrame(loop);
+  }
+  var colors = ['var(--lilac)', 'var(--peach)', 'var(--mint-ink)'];
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    for (var i = 0; i < 9; i++) {
+      var b = document.createElement('div'); b.className = 'burst';
+      b.style.background = colors[i % 3];
+      var a = (Math.PI * 2 * i) / 9 + Math.random() * 0.5, d = 28 + Math.random() * 34, size = 0.6 + Math.random() * 0.8;
+      document.body.appendChild(b);
+      var x = e.clientX, y = e.clientY;
+      var anim = b.animate([
+        { transform: 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + size + ')', opacity: 1 },
+        { transform: 'translate3d(' + (x + Math.cos(a) * d) + 'px,' + (y + Math.sin(a) * d) + 'px,0) scale(0)', opacity: 0 }
+      ], { duration: 600 + Math.random() * 250, easing: 'cubic-bezier(.2,.7,.3,1)' });
+      anim.onfinish = (function (el) { return function () { el.remove(); }; })(b);
+    }
+  });
+})();
+
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme-btn');
+  var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function isDark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : !!(mq && mq.matches); }
+  function sync() { root.classList.toggle('is-dark', isDark()); }
+  var saved = null;
+  try { saved = localStorage.getItem('resume-theme'); } catch (e) {}
+  if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  sync();
+  if (mq && mq.addEventListener) mq.addEventListener('change', sync);
+  if (window.MutationObserver) new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('resume-theme', next); } catch (e) {}
+    sync();
+  });
+})();
+</script>
+
+</body>
+</html>
