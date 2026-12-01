@@ -63,9 +63,8 @@ a { color: var(--lilac); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; border-radius: 8px; }
 
 /* Top bar */
-.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: -40px; }
-.top .mark { font-family: var(--round); color: var(--muted); font-size: 15px; display: flex; align-items: center; gap: 8px; }
-.top .mark::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--peach); }
+.top { display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin-bottom: -40px; }
+@media (max-width: 680px) { .top { margin-bottom: -24px; } }
 .lang { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
 .lang button { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--muted); padding: 4px 14px; border-radius: 999px; cursor: pointer; }
 .lang button[aria-pressed="true"] { background: var(--lilac); color: var(--surface); }
@@ -237,7 +236,6 @@ a.reach-card:hover .value { color: var(--lilac); }
 <body>
 <div class="page">
   <div class="top">
-    <span class="mark"><span class="zh">林珈誼 的履歷</span><span class="en">Joyce Lin · Résumé</span></span>
     <div class="tools">
       <button type="button" class="theme-btn" id="theme-btn" aria-label="切換亮暗模式 Toggle light or dark">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
@@ -297,10 +295,11 @@ a.reach-card:hover .value { color: var(--lilac); }
             <ul>
               <li><span class="zh"><b>架構規劃</b>：專案初期定好選單與頁面權限、依檔案結構自動產生路由、多頁籤工作區；後續擴充成「選單 → 頁面 → 按鈕」三層權限；後期把所有報表收斂成同一套共用機制（欄位自選、只匯出選取欄位、可拖曳的多層明細視窗）</span><span class="en"><b>Architecture</b>: menu and page permissions, file-based routes and a multi-tab workspace from day one; later extended to three levels (menu, page, button), and unified every report into one framework (pick columns, export only those, draggable drill-down windows)</span></li>
               <li><span class="zh"><b>需求討論</b>：和 PM、後端一起討論規劃與修改功能需求，提出具體的畫面建議和做法決策</span><span class="en"><b>Product input</b>: shaped and revised features with the PM and back end, proposing concrete UI changes and technical decisions</span></li>
-              <li><span class="zh"><b>前台</b>：會員中心、數位錢包、帳務紀錄、行銷活動、會員等級、推薦夥伴計畫、部落格；Google／LINE／Telegram／X 登入與 Telegram Bot；十餘種語系自動產生與缺漏檢查；RWD，支援加到主畫面並做安裝引導</span><span class="en"><b>Storefront</b>: member center, digital wallet, transaction history, campaigns, membership tiers, referral program and blog; Google, LINE, Telegram and X sign-in with a Telegram bot; 10+ languages generated at build time with a missing-key check; responsive, with add-to-home-screen and an install guide</span></li>
+              <li><span class="zh"><b>前台</b>：會員中心、數位錢包、帳務紀錄、行銷活動、會員等級、推薦夥伴計畫、部落格；前端串接 Google／LINE／Telegram／X 第三方登入，負責回呼頁與登入後流程；十餘種語系自動產生與缺漏檢查；RWD，支援加到主畫面並做安裝引導</span><span class="en"><b>Storefront</b>: member center, digital wallet, transaction history, campaigns, membership tiers, referral program and blog; front-end integration for Google, LINE, Telegram and X sign-in, including the callback page and post-login flow; 10+ languages generated at build time with a missing-key check; responsive, with add-to-home-screen and an install guide</span></li>
               <li><span class="zh"><b>效能</b>：語系依語言拆包、UI 套件按需引入、移除 5.7MB 大字體、圖片延遲載入、骨架屏，並修掉前台多處記憶體洩漏</span><span class="en"><b>Performance</b>: per-language locale chunks, on-demand UI imports, dropped a 5.7 MB font, lazy-loaded images, skeleton screens, and fixed several storefront memory leaks</span></li>
               <li><span class="zh"><b>安全</b>：裝置指紋加 IP 驗證、Server 端加密、阻擋惡意路徑、reCAPTCHA</span><span class="en"><b>Security</b>: device fingerprint plus IP checks, server-side encryption, malicious-path blocking and reCAPTCHA</span></li>
               <li><span class="zh"><b>營運後台</b>：會員、金流、活動、內容、風控、系統設定等模組與合作夥伴後台；ECharts 儀表板；可切換 UTC 時區並處理跨日邊界；WebSocket 即時審核通知（提示音、依權限顯示、斷線重連）；富文本送出前以 DOMPurify 過濾防 XSS</span><span class="en"><b>Back office</b>: members, payments, campaigns, content, risk control and settings, plus a partner back office; ECharts dashboards; switchable UTC time zones with day-boundary handling; real-time WebSocket review alerts with sound, permission-based visibility and auto-reconnect; rich text sanitized with DOMPurify before saving</span></li>
+              <li><span class="zh"><b>工程化</b>：SSR 登入狀態處理、同一份打包檔可部署多個站台、mock 資料讓前後端並行開發、共用 composables 統一頁面寫法</span><span class="en"><b>Engineering</b>: SSR-aware sign-in state, one build deployable to several sites, mock APIs for parallel development, shared composables for consistent pages</span></li>
               <li><span class="zh"><b>其他</b>：自建 design-system 與後台共用元件庫、統一 API 請求層、新版本自動偵測、iOS Safari 與 App 內建瀏覽器相容性</span><span class="en"><b>Also</b>: an in-house design system and back-office component set, a unified API layer, new-release detection, and fixes for iOS Safari and in-app browsers</span></li>
             </ul>
           </div>
@@ -319,10 +318,13 @@ a.reach-card:hover .value { color: var(--lilac); }
             <ul>
               <li><span class="zh">同一份程式支援兩種營運模式和多個品牌換皮，分手機版與 PC 版；後台共用一層，各營運版本再各自擴充</span><span class="en">One codebase serves two business models and several brand skins on mobile and desktop; the back office has a shared layer extended per edition</span></li>
               <li><span class="zh">開發行銷活動、優惠碼、頁尾區塊管理（前後台）；推薦碼的前台註冊流程與後台列表優化</span><span class="en">Built campaigns, promo codes and footer content management on both ends; improved the referral-code sign-up flow and admin list</span></li>
-              <li><span class="zh">規劃並分階段導入全站統一錯誤提示：API 失敗由全域處理，各頁只管流程</span><span class="en">Planned and rolled out site-wide error handling in stages: API failures are handled globally, pages only handle their own flow</span></li>
-              <li><span class="zh">追查跨國時區日期錯誤：根因是部分計算跟著裝置時區、各站時區設定不一致、日期套件遇夏令時間差一小時；改為全站只走一支站台時間工具，並用 ESLint 擋下易錯寫法</span><span class="en">Traced cross-time-zone date bugs: some calculations followed the device time zone, sites had inconsistent settings, and the date library was off by an hour under daylight saving. Fixed by routing all dates through one site-time helper and blocking risky patterns with ESLint</span></li>
-              <li><span class="zh">提交團隊共用元件套件的修正（多語系編輯彈窗必填檢查、表格與日期語系、表格手機版篩選）</span><span class="en">Submitted fixes to the team's shared component library: required-field checks in the multilingual editor, table and date locales, mobile table filters</span></li>
-              <li><span class="zh">移植除錯工具與頁面驗證代理，並把瀏覽器逐項驗收納入每張單的開發計畫</span><span class="en">Ported a debugging tool and a page-verification agent, and made item-by-item browser checks part of every ticket's plan</span></li>
+              <li><span class="zh">主導前後台框架與建置工具升版（Next.js 16、Vite 8）</span><span class="en">Led framework and build-tool upgrades (Next.js 16, Vite 8)</span></li>
+              <li><span class="zh">重整全站樣式與主題設定，多品牌換皮只需改設定；手機與 PC 的彈窗收斂成一套共用元件</span><span class="en">Reworked site-wide styling and theming so a new brand skin is just config; merged mobile and desktop dialogs into one shared set</span></li>
+              <li><span class="zh">把團隊約定寫成 ESLint 規則自動檢查；修補富文字顯示的 XSS 風險</span><span class="en">Turned team conventions into ESLint rules; closed an XSS risk in rich-text display</span></li>
+              <li><span class="zh">規劃全站統一的錯誤提示機制</span><span class="en">Designed site-wide error handling</span></li>
+              <li><span class="zh">解決跨國時區的日期問題，統一全站時間計算方式並防止同類錯誤再發生</span><span class="en">Solved cross-time-zone date issues by unifying how dates are calculated and preventing repeats</span></li>
+              <li><span class="zh">提交團隊共用元件套件的修正（多語系、手機版表格）</span><span class="en">Submitted fixes to the team's shared component library (multilingual, mobile tables)</span></li>
+              <li><span class="zh">導入除錯工具與瀏覽器逐項驗收流程</span><span class="en">Brought in a debugging tool and item-by-item browser checks</span></li>
             </ul>
           </div>
         </details>
@@ -336,7 +338,7 @@ a.reach-card:hover .value { color: var(--lilac); }
             <div class="pills"><span class="pill me shop"><span class="zh">前端工程師</span><span class="en">Front-end engineer</span></span><span class="pill">Nuxt 2</span><span class="pill">Vue 2</span><span class="pill">Vuex</span><span class="pill">Ant Design Vue</span></div>
           </summary>
           <div class="detail">
-            <p><span class="zh">臺中。負責兩個電商平台的前台與營運後台。</span><span class="en">Taichung. Built the storefronts and back offices of two e-commerce platforms.</span></p>
+            <p><span class="zh">負責兩個電商平台的前台與營運後台。</span><span class="en">Built the storefronts and back offices of two e-commerce platforms.</span></p>
             <div class="split">
               <div><b><span class="zh">WOAH C2C 電商平台（2022.02 – 2022.09）</span><span class="en">WOAH C2C marketplace (Feb–Sep 2022)</span></b>
                 <ul>
@@ -390,13 +392,12 @@ a.reach-card:hover .value { color: var(--lilac); }
     <h2><span class="zh">學歷與小作品</span><span class="en">Education &amp; side projects</span></h2>
     <div class="edu">
       <div>
-        <h3><span class="zh">靜宜大學 資訊工程學系（2019 畢業）</span><span class="en">Providence University, B.S. in Computer Science (2019)</span></h3>
+        <h3><span class="zh">靜宜大學 資訊工程學系</span><span class="en">Providence University, B.S. in Computer Science</span></h3>
         <p><span class="zh">畢業專題「LineUp 掃碼排隊 App」用 Android／Java 開發，獲南臺科技大學行動與智慧終端創新應用競賽佳作。</span><span class="en">Capstone "LineUp", a scan-to-queue Android app in Java, earned an Honorable Mention in Southern Taiwan University of Science and Technology's mobile innovation competition.</span></p>
-        <p><span class="zh">另外完成 RWD 前端網頁設計課程（UI/UX、Photoshop、Illustrator）。</span><span class="en">Also completed a responsive web design course (UI/UX, Photoshop, Illustrator).</span></p>
       </div>
       <div>
         <h3>Side Project</h3>
-        <p><span class="zh">個人履歷網站：Vue＋Bootstrap，加上捲動動畫和 EmailJS 聯絡表單。</span><span class="en">Résumé site: Vue and Bootstrap, with scroll animations and an EmailJS contact form.</span></p>
+        <p><span class="zh">這個履歷網站：單一 HTML 檔、原生 CSS 與 JavaScript，中英切換、亮暗模式、自訂游標，放在 GitHub Pages。</span><span class="en">This résumé site: one HTML file with plain CSS and JavaScript, bilingual, light and dark themes, a custom cursor, hosted on GitHub Pages.</span></p>
         <p><span class="zh">個人網站 joyce-web：Vue 3＋Vite，用 GSAP 做動畫。</span><span class="en">joyce-web: a personal site in Vue 3 and Vite, animated with GSAP.</span></p>
       </div>
     </div>
